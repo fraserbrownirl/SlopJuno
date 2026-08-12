@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.slopjuno/
+.vercel/
+.deploy-args.json
+data/snapshots/
+data/allowlist.local.json
+.cache/
+coverage/
+tmp/
+*.log
+.cursor/

@@ -1,0 +1,141 @@
+[
+  {
+    "dao": "juno1gprvm28mr0yyf0ylh4sxlfvv3fd7gsap3z63pph2u96pfz9kuzqq7u5rdf",
+    "proposalModules": [
+      "juno18l22vgfqjujshms68m3e2v4ua37g4s5x2y0vxzqgkps4hs2uczgseel675"
+    ]
+  },
+  {
+    "dao": "juno1w2c5fsl86sw9gjuc050wu6zhqqddpy5hl8wq84s5hqam8mszgfgqu33fj5",
+    "proposalModules": [
+      "juno19fza7axva2lvr9dqwr9fr2py0qy4qfmulmujfj8m4tfjen26jd9q00ydmn",
+      "juno1tsksw3lp5d9wyn6aac26dl9y3kcff0eekdwsa9eeanhecxn6mxmscamy5j"
+    ]
+  },
+  {
+    "dao": "juno1l7gl93kpmy3jxlxg9dfqzft5jrfc65l4acfjdu59nqxcrqn0zmmqjdz5d8",
+    "proposalModules": [
+      "juno10g4ywdrj97crp8vzt96tl3cfskn3kgacymaw9ks8y3ydrrssnz5qwa6kx5",
+      "juno1stu7esef72menkrpqzee5s6tt48h9eyz6sn4kcd9cvd3dt08qghqhn2l2e"
+    ]
+  },
+  {
+    "dao": "juno16gk48575smvase0zuzvpe2wjs0jgumnucn9zfad3p4ha53jjyvcqlldrgg",
+    "proposalModules": [
+      "juno1awnelh90efxyzgdwmsrmwq0puznaj5zdlg2ay4nxtkc2glaa9dxsfaqyqp",
+      "juno1juuc80vh8ezpfpg2vah3m0hfw0h2wx9vmfajd3p54frp0mszjfms5nhftv"
+    ]
+  },
+  {
+    "dao": "juno16rd66nkhuc2qvzarqs28z0l6gk50qy5w0jdwk2xygtkjz5kclu9qlsyxl4",
+    "proposalModules": [
+      "juno1lnp8vemvqmkgg3zhtm68q2vrsg4dvredxg2499ygrtw4fe5xfk9sdkddew",
+      "juno1mktncf4k7k9vmw0gmf8dkhvrm9adfhqspjhe8j8n2wh588c9y48qrrcpse"
+    ]
+  },
+  {
+    "dao": "juno1ggk7jgtu6ht9vetzjvuuzdss8qvdlhuglw9k785zwj45ys5r0xvs3th7m5",
+    "proposalModules": [
+      "juno1kvqs2t3fra5tugq50agzw3r4u2mvsxhd5mxnufsj5fu54skumpcsfr5400",
+      "juno1vl0xlqvvd2kt2z0v6cqpffwuv2ex8zu7l3dhthgqdhu8mvtnd8dssfmm6a"
+    ]
+  },
+  {
+    "dao": "juno1p2mat2c5qre4ev5t9ej6ezn709xp965qqucae9hjclk86kluyhas75pmmf",
+    "proposalModules": [
+      "juno1ktw5g3grltj6q6yjz7wwwygf6rxp5uyflqphhnr2htymy4qgncequjhkpz",
+      "juno1sxxpre850fsehg86hzegjl6rdwl8cv7k5yqvxfq7xruntfs8j2qshhtlda"
+    ]
+  },
+  {
+    "dao": "juno1me3jfuuzfqv8wkp5qwmdwy7dxwpyzn47kzuhr75mcdtzm2aqd4fsa920v0",
+    "proposalModules": [
+      "juno16umexxv88ap7ee62l43sjxz5dkpkx5krjw2kzr8mm9v4gtfx0efq762cjt",
+      "juno1pckyx0qu55a5s4kk9esvu26y7ck9amlg2awju44ed93wnm9yq3qqeeckk9"
+    ]
+  },
+  {
+    "dao": "juno185xlnz0zzsg2fl6njf7luwlmtj72qe3unqcj2vaxj7ze0ftdswuqkz4x4v",
+    "proposalModules": [
+      "juno1a6qp008tp2yp9jdsw2q00zhc7qa46tyjcskychcyf79c956cnzcsvz82af",
+      "juno1utg4hyr8ltqpcw3qa2vemg9c9dzhfjqsw8p77lcjnjvuyqykc8es8kuqsf"
+    ]
+  },
+  {
+    "dao": "juno1azqa3p74fuv5levhkafe5nu3fg68z0p3gxj74v4txh4kys4k3vfqatsns0",
+    "proposalModules": [
+      "juno13de56j5daj2xr5qf9h8satx58exf0ws42l8ap3sklfj68q6y32zq82jvgl",
+      "juno1ym3tdlwhy5mzzq50xwmvn84ll2kt28p8vnq9pxfuxwf5ds576y5s6zh9pc"
+    ]
+  },
+  {
+    "dao": "juno1asvandm3m23yxlhk3daypxtaqwwlsw9028p6a7pclqwz3xsvdfzq3r0url",
+    "proposalModules": [
+      "juno1ddy4qqzfxm87fzkjclltc3fa0m2qmdeud7amfxe6z3xups4886mqj2jzkh",
+      "juno1z9cj0akm4zpmlc6e24fah8fadcxgg0lh4m4rggagag03pss07dts5wqkvc"
+    ]
+  },
+  {
+    "dao": "juno1u7d4565q283nyl8z6msjdtvf95jfa2vfm4rjz5c6c4a2tymhuzrqe8cksc",
+    "proposalModules": [
+      "juno15mel0ssk9repdtg6ftcaw9pmxkgrr8ljjjwymnh2mfjal378zd6s5zfpwv",
+      "juno1u4l5effw9slvfspjx3rdjeju8mwwwc6cl30x3ezaptp0s5q7m58qp8hq7z"
+    ]
+  },
+  {
+    "dao": "juno16c0a8ftmu3tnjfzz8nz3623fmw2uda5cgjs4zz5h49pnuxzp8pcsxek0us",
+    "proposalModules": [
+      "juno10k7uy909ftcvnhc44m7a7t2pqs4zcwc7xhaqps8dqphflv3w628qnak8ra",
+      "juno1u24ttpkcqdxed0wjcd3l87xpz45grwsxmc5suh46evzhcjmgv9sqt3t356"
+    ]
+  },
+  {
+    "dao": "juno12juca4y0v5nm0y7yturzkkgp5ys5pn7ph3khvmnm45cq5u5vq5ys2nmvev",
+    "proposalModules": [
+      "juno18kplvfege8w4ymtuv0nz9g4drr6vt43urcp8vumye9z0ztkp998qamc9rd",
+      "juno1c6sszrmzss65l4chdu9fnxhl4et9j0ychql3t6e3v3f929nwpdtqnpvk6k"
+    ]
+  },
+  {
+    "dao": "juno1u7wadq9hfaz63s3uq230y2drka9reccj3um5yra2cu8j885ejpsq9htzu3",
+    "proposalModules": [
+      "juno1accxz37yh3gn0ayss7sdny2xzutyschpgugegd3s5stypuqwf4usv2829q",
+      "juno1e66fjqq3sq3g6vwrecgvmmzt4krvmu6ud9y73nc7yqehgzu4uqvsy42aaa"
+    ]
+  },
+  {
+    "dao": "juno1czx6dkvpf0sj8zr74y2uzjam5wg758q4v3jwhd7yvheu3xca2gmq7lv4rw",
+    "proposalModules": [
+      "juno14h6ktwd2q0dt8mq3tcuw2ea6y8mrjy3h0mhfxx0k7pqvswpujmtq592h6q",
+      "juno1ejzp8uejd53vmk57vv6uk7pq7fg5h9lw75t7zwvspalzgq0uyv4s0d5508"
+    ]
+  },
+  {
+    "dao": "juno1kp8f2fkw9yy9w6ky7qf4udjcv5rf36ceq7pqs98yyju9pqts4keqgr0csw",
+    "proposalModules": [
+      "juno1czehtra9pdntyj7fex97eqkxyfmtmx3decx7d8zgexe53n9vhq8s43szm2",
+      "juno1ds77q9qlnnlredckr35flxfppfz2ylx6vyhrppg9c5jdxljpch2s2fthvz"
+    ]
+  },
+  {
+    "dao": "juno1yx5sjlgqpxusrw93yaxlh420rrs9zqnv9429e0ugmerz8ljp9erq4cqeug",
+    "proposalModules": [
+      "juno1gtdfc6n20ehsfatjj3jqn5jnxqgw8v87vjq9svexeg3r6l845maq88yce3",
+      "juno1zxs29wm2dnyd8hv82pjtykjrqglh7uyl8vut39uneskj6hszk0rs5vcu9x"
+    ]
+  },
+  {
+    "dao": "juno1jqr76qdjlcqhs46qk9wxvpa08nxg8d4lck074ra07jnezv0xpxmsu7mgfy",
+    "proposalModules": [
+      "juno16m6ag5j7feal9g9xl7gs3r4jv6dcyqwk6ld2h7h7kd4kpwyv5x2qwrx7up",
+      "juno16wue2lwuuqppfqz9yu74mwwrpqr8sahz3vrn7cs2zq2up8y0e8ts7ljw7y"
+    ]
+  },
+  {
+    "dao": "juno16ry98vf4zrv6hmclyjegyh2wn9a5r4cmjmzxvhvhvg79j0lscxws67k53h",
+    "proposalModules": [
+      "juno1duucm567v54aucd6gujkcgk4muttp6gruuytunyhhv9u8vtkv2asmte48r",
+      "juno1p57et8naqca4ggsw6allrdmlt6gadwags8rv6u4u4yln5zp9ah5q7gk5wk"
+    ]
+  }
+]

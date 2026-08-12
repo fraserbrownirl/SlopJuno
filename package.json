@@ -1,0 +1,22 @@
+{
+  "name": "slopjuno",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Paste-to-agent bounty loop for Juno: rank rising DAO proposals, build, submit, record outcomes.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:mission": "node scripts/build-mission.mjs",
+    "build:leaderboard": "node skills/contribute-to-juno/scripts/record-submission.mjs leaderboard",
+    "build:open-needs": "node skills/contribute-to-juno/scripts/rank-proposals.mjs --source=chain-gov --publish-site=true --format=json",
+    "rank": "node skills/contribute-to-juno/scripts/rank-proposals.mjs --publish-site=true",
+    "rank:gov": "node skills/contribute-to-juno/scripts/rank-proposals.mjs --source=chain-gov --publish-site=true",
+    "wallet:ensure": "node skills/contribute-to-juno/scripts/provision-hot-wallet.mjs ensure",
+    "wallet:status": "node skills/contribute-to-juno/scripts/provision-hot-wallet.mjs status",
+    "prepare:site": "npm run build:mission && npm run build:leaderboard && npm run build:open-needs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
