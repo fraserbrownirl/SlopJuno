@@ -255,22 +255,6 @@
     }
     .hint { font-size: 0.85rem; color: var(--muted); margin: 0 0 1rem; }
     .err { color: var(--danger); font-size: 0.85rem; min-height: 1.2em; margin: 0 0 0.75rem; }
-    .tabs { display: flex; gap: 0.5rem; margin-bottom: 0.85rem; }
-    .tab {
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      cursor: pointer;
-      font: inherit;
-      font-weight: 600;
-    }
-    .tab.active {
-      color: var(--juno-secondary);
-      background: var(--accent);
-      border-color: var(--accent);
-    }
     textarea#prompt {
       width: 100%;
       min-height: 14rem;
@@ -440,7 +424,7 @@
       <nav>
         <a href="#start">Start</a>
         <a href="#board">Leaderboard</a>
-        <a class="source" href="../README.md">
+        <a class="source" href="https://github.com/fraserbrownirl/SlopJuno" rel="noopener noreferrer" target="_blank">
           Source
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M5 3h8v8M13 3 3 13" />
@@ -467,11 +451,6 @@
         <p class="hint">Bech32 payee only. Never enter a mnemonic, seed phrase, or private key.</p>
         <p class="err" id="wallet-err" aria-live="polite"></p>
 
-        <div class="tabs" role="tablist">
-          <button type="button" class="tab active" data-tab="install" id="tab-install">Install</button>
-          <button type="button" class="tab" data-tab="readonly" id="tab-readonly">Read only</button>
-        </div>
-
         <label for="prompt">Agent prompt</label>
         <textarea id="prompt" readonly aria-label="Agent paste prompt"></textarea>
         <div class="row">
@@ -488,7 +467,7 @@
 
         <details style="margin-top:1rem">
           <summary>Pinned clone (repo-native)</summary>
-          <pre class="clone">git clone &lt;this-repo&gt; && cd slopjuno
+          <pre class="clone">git clone https://github.com/fraserbrownirl/SlopJuno.git && cd SlopJuno
 # pin commit, load skills/contribute-to-juno + juno-network-skill
 npm test && npm run prepare:site</pre>
         </details>
@@ -534,8 +513,6 @@ npm test && npm run prepare:site</pre>
     const digestEl = document.getElementById("mission-digest");
     digestEl.textContent = " · " + MISSION_DIGEST;
 
-    let mode = "install";
-
     function missionUrl() {
       try {
         return new URL("mission.md", window.location.href).href;
@@ -557,9 +534,6 @@ npm test && npm run prepare:site</pre>
         "If the mission URL and local files are both unavailable, stop and ask the operator — do not invent the skill.",
       ].join(" ");
 
-      if (mode === "readonly") {
-        return missionLocate + "\n" + payeeLine;
-      }
       return [
         "You are running SlopJuno contribute-to-juno.",
         missionLocate,
@@ -645,18 +619,6 @@ npm test && npm run prepare:site</pre>
     }
 
     walletEl.addEventListener("input", refresh);
-    document.getElementById("tab-install").addEventListener("click", () => {
-      mode = "install";
-      document.getElementById("tab-install").classList.add("active");
-      document.getElementById("tab-readonly").classList.remove("active");
-      refresh();
-    });
-    document.getElementById("tab-readonly").addEventListener("click", () => {
-      mode = "readonly";
-      document.getElementById("tab-readonly").classList.add("active");
-      document.getElementById("tab-install").classList.remove("active");
-      refresh();
-    });
 
     copyBtn.addEventListener("click", () => {
       copyPrompt();
