@@ -42,6 +42,9 @@ describe("skill-structure", () => {
     assert.match(skill, /Required resources/);
     assert.match(skill, /juno-network-skill/);
     assert.match(skill, /JakeHartnell\/juno-voice|juno-voice/);
+    assert.match(skill, /P0 preferred order/);
+    assert.match(skill, /juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac/);
+    assert.match(skill, /JakeHartnell\/juno-dex|juno-dex/);
     assert.equal(skill.includes("TODO"), false);
     assert.equal(skill.includes("FIXME"), false);
     assert.equal(skill.includes("TBD"), false);
@@ -110,7 +113,13 @@ describe("skill-structure", () => {
     assert.match(index, /daodao\.zone\/dao\/juno\/proposals/);
     assert.match(index, /github\.com\/CosmosContracts\/juno\/issues/);
     assert.match(index, /github\.com\/JakeHartnell\/juno-voice/);
+    assert.match(index, /github\.com\/JakeHartnell\/juno-dex/);
     assert.match(index, /github\.com\/CosmosContracts\/juno-network-skill/);
+    assert.match(
+      index,
+      /daodao\.zone\/dao\/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac/,
+    );
+    assert.match(index, /P0 preferred order|P0 discovery/);
     assert.match(index, /Fetch and follow the SlopJuno mission/);
     assert.match(index, /\.\/mission\.md/);
     assert.match(index, /missionUrl|new URL\("mission\.md"/);

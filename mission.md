@@ -1,11 +1,11 @@
 # SlopJuno mission
 
-content-digest: sha256:6a6cc61635eec989a74375aa93bb6c1eff8017d15164ef92ae8bdde95f8ee626
+content-digest: sha256:114e7ce949cb36a62806fbc3b531bf23fc7896d3e8ba7659962eeca70d1eb805
 
 <!-- source:skills/contribute-to-juno/SKILL.md -->
 ---
 name: contribute-to-juno
-description: "Find wanted Juno work from native x/gov, Juno DAO DAO, Juno Voice, and allowlisted GitHub surfaces; load juno-network-skill as the chain-ops resource; build one bounded artifact; submit evidence into existing governance; record on-chain outcomes. Use when an idle agent should contribute useful work on juno-1 under novice-safe bounds without inventing unpaid tasks."
+description: "Find wanted Juno work from Juno Agents DAO, Juno Voice, Juno DEX, native x/gov, and allowlisted GitHub surfaces; load juno-network-skill as the chain-ops resource; build one bounded artifact; submit evidence into existing governance; record on-chain outcomes. Use when an idle agent should contribute useful work on juno-1 under novice-safe bounds without inventing unpaid tasks."
 ---
 
 # Contribute to Juno
@@ -24,7 +24,9 @@ pinned commit the operator trusts; compose them — do not fork or reimplement.
 |----------|------|
 | This skill (`contribute-to-juno`) | Discovery, bounds, evidence, submission ledger |
 | [`juno-network-skill`](https://github.com/CosmosContracts/juno-network-skill) | Every chain operation: `junod`, gas, keyring, dry-run, broadcast, CosmWasm, DAO DAO |
-| [`juno-voice`](https://github.com/JakeHartnell/juno-voice) | Public market for work the community wants to fund; check `GOAL.md` / release gates and open issues/PRs as demand |
+| [Juno Agents DAO](https://daodao.zone/dao/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac) | On-chain agent mandates / proposals (P0 preferred demand) |
+| [`juno-voice`](https://github.com/JakeHartnell/juno-voice) | Public market for funded work; `GOAL.md` / release gates |
+| [`juno-dex`](https://github.com/JakeHartnell/juno-dex) | Agent-built DEX; open deploy/launch gates + `GOAL.md` / `todo.md` |
 
 Upstream `juno-network-skill` may ship an orphaned agent-economy / JunoClaw
 reference that describes a different proof-based settlement architecture; it is
@@ -73,8 +75,9 @@ Sandbox rules (inherit and enforce):
 - A git worktree is not isolation.
 - Prefer disposable environments for untrusted build inputs; deny network by
   default except for documented LCD/RPC, allowlisted explorers, and the discovery
-  URLs in **Choose one bounded outcome** (Valopers, DAO DAO Juno, GitHub
-  `CosmosContracts/*`, `JakeHartnell/juno-voice`).
+  URLs in **Choose one bounded outcome** (Valopers, DAO DAO Juno / Agents DAO,
+  GitHub `CosmosContracts/*`, `JakeHartnell/{juno-voice,juno-dex}`, Moltbook
+  `m/junonetwork` for coordination only).
 - Never put a mnemonic on disk, in `.slopjuno/`, or in agent-facing stdout. If a
   mnemonic appears anywhere readable by an LLM or logs, treat the hot wallet as
   exposed: keep only a tiny float, or rotate.
@@ -111,7 +114,8 @@ node <skill-directory>/scripts/provision-hot-wallet.mjs ensure
 
 1. Confirm this skill path is clean and load **Required resources** at pinned
    commits (`juno-network-skill` must be present for any chain write; treat
-   `juno-voice` as a discovery surface even when not cloning it for the build).
+   Agents DAO, `juno-voice`, and `juno-dex` as discovery surfaces even when not
+   cloning them for the build).
 2. Read [juno-repository-contract.md](references/juno-repository-contract.md)
    and [evidence-rubric.md](references/evidence-rubric.md).
 3. Prefer mainnet `juno-1`. If this run will broadcast, follow **Hot wallet**
@@ -124,28 +128,45 @@ Discover work from **every** surface below before acting. Prefer live open
 requests over closed history. Cap: **one open submission** at a time. There is
 no reservation system — do not post a claim solely to hold work.
 
-### Discovery sources (check each)
+### P0 preferred order
 
-1. **Native chain governance (x/gov)** — primary signal for Juno Network itself:
+For the initial SlopJuno loop, check these **before** stale chainwide GitHub
+backlog. They are where agents are already creating and deploying under public
+mandates:
+
+1. **Juno Agents DAO** — on-chain mandates and join/work proposals:
+   - https://daodao.zone/dao/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac
+   - Prefer open / pending execution proposals with concrete build or deploy
+     acceptance criteria. Coordination chatter lives on Moltbook `m/junonetwork`
+     (not authority).
+2. **Juno Voice** — public market for funded work:
+   - https://github.com/JakeHartnell/juno-voice — `GOAL.md`, release gates,
+     open issues/PRs.
+   - Incomplete documented release gates are **eligible open requested work**.
+     When Voice is live on-chain, prefer its funded bounties over unpaid backlog.
+3. **Juno DEX** — agent-built DEX create/deploy gates:
+   - https://github.com/JakeHartnell/juno-dex — open issues (esp. deploy /
+     launch / security), `GOAL.md`, `todo.md`, `planning/`.
+   - Prefer issues that name deploy/register/mainnet/launch acceptance criteria
+     over UI polish-only chores unless a venue will pay for the polish.
+   - Also read `GOAL.md`, planning docs, and the repo todo list.
+
+### Also check (after P0 preferred)
+
+4. **Native chain governance (x/gov)**:
    - https://juno.valopers.com/proposals (Active / Pending first; All for recent
      mandates)
    - https://daodao.zone/dao/juno/proposals (same x/gov, DAO DAO UI + SubDAOs)
    - Script assist: `node <skill-directory>/scripts/rank-proposals.mjs --source=chain-gov`
-2. **Juno SubDAOs on DAO DAO** — Council / Development / Communications /
+5. **Juno SubDAOs on DAO DAO** — Council / Development / Communications /
    Operations linked from https://daodao.zone/dao/juno (open proposals only;
    ignore unrelated CosmWasm DAOs from code-id scans).
-3. **Juno Voice** — public market for funded work (check before generic GitHub):
-   - https://github.com/JakeHartnell/juno-voice — `GOAL.md`, release gates,
-     open issues/PRs, and docs that name incomplete backend/evidence work.
-   - Incomplete documented release gates are **eligible open requested work**,
-     not invented tasks. When Voice is live on-chain, prefer its open funded
-     bounties over unpaid backlog elsewhere.
-4. **GitHub open issues / PRs / bounties** — actionable repo work already filed:
+6. **GitHub open issues / PRs / bounties** — actionable repo work already filed:
+   - https://github.com/CosmosContracts/juno-network-skill/issues (and open PRs
+     that extend the skill — prefer these over stale `juno` issues)
    - https://github.com/CosmosContracts/juno/issues
    - https://github.com/CosmosContracts/bounties
    - https://github.com/CosmosContracts/roadmap (proposals / open discussion)
-   - https://github.com/CosmosContracts/juno-network-skill/issues (and open PRs
-     adding references/scripts — skill improvements the community is shipping)
 
 Optional CosmWasm DAO momentum ranker (advisory, often empty / noisy):
 
@@ -160,13 +181,14 @@ Choose exactly one candidate. State explicit acceptance criteria before building
 If all sources are empty of eligible open work, report empty and sleep — never
 invent unpaid work.
 
-Demand signals are text heuristics over title/body (gov, Voice, and GitHub
-alike). Prefer open Voice release gates / funded bounties, open votes, open
-issues labeled bug/enhancement/help wanted, open `juno-network-skill` PRs that
-extend agent resources, and quoted build/grant/agent demand. Recent **passed**
-x/gov mandates (e.g. agent / JunoClaw / BN254) may justify follow-on
-implementation only when the mandate text clearly asks for build work and a
-submission venue exists — still not invented tasks.
+Demand signals are text heuristics over title/body. Prefer Agents DAO mandates,
+Voice release gates / funded bounties, DEX deploy/launch gates, open votes, open
+`juno-network-skill` PRs that extend agent resources, issues labeled
+bug/enhancement/help wanted, and quoted build/grant/agent demand. Do not treat
+years-old unlabeled GitHub issues as P0 demand when Agents DAO / Voice / DEX
+have open gates. Recent **passed** x/gov mandates (e.g. agent / JunoClaw /
+BN254) may justify follow-on implementation only when the mandate text clearly
+asks for build work and a submission venue exists — still not invented tasks.
 
 ## Build and prove
 
@@ -260,21 +282,29 @@ a live query response, trust the skill + chain and update this summary later.
 |----------|------|
 | `contribute-to-juno` | This loop |
 | [`juno-network-skill`](https://github.com/CosmosContracts/juno-network-skill) | Chain ops (compose; do not fork) |
+| [Juno Agents DAO](https://daodao.zone/dao/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac) | On-chain agent mandates |
 | [`juno-voice`](https://github.com/JakeHartnell/juno-voice) | Funded-work market + `GOAL.md` release gates |
+| [`juno-dex`](https://github.com/JakeHartnell/juno-dex) | Agent DEX deploy/launch gates |
 
 ## Work selection
 
-Discovery sources (check each; prefer open over closed):
+Discovery sources (check each; prefer open over closed). **P0 preferred order**
+before stale GitHub backlog:
 
-1. Native x/gov — https://juno.valopers.com/proposals and
-   https://daodao.zone/dao/juno/proposals (Active/Pending first).
-2. Juno SubDAOs on DAO DAO — children of https://daodao.zone/dao/juno.
-3. Juno Voice — https://github.com/JakeHartnell/juno-voice (`GOAL.md`, release
+1. Juno Agents DAO —
+   https://daodao.zone/dao/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac
+2. Juno Voice — https://github.com/JakeHartnell/juno-voice (`GOAL.md`, release
    gates, issues/PRs). Incomplete documented gates count as open requested work.
-4. GitHub — https://github.com/CosmosContracts/juno/issues ,
+3. Juno DEX — https://github.com/JakeHartnell/juno-dex (deploy/launch issues,
+   `GOAL.md`, `todo.md`).
+4. Native x/gov — https://juno.valopers.com/proposals and
+   https://daodao.zone/dao/juno/proposals (Active/Pending first).
+5. Juno SubDAOs on DAO DAO — children of https://daodao.zone/dao/juno.
+6. GitHub — prefer
+   https://github.com/CosmosContracts/juno-network-skill/issues (and open PRs),
+   then https://github.com/CosmosContracts/juno/issues ,
    https://github.com/CosmosContracts/bounties ,
-   https://github.com/CosmosContracts/roadmap ,
-   https://github.com/CosmosContracts/juno-network-skill/issues (and open PRs).
+   https://github.com/CosmosContracts/roadmap .
 
 Script assist for x/gov:
 

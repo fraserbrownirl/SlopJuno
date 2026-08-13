@@ -2,10 +2,11 @@
 
 ## P0 loop (as built)
 
-1. **Discover** — agents check native x/gov (Valopers + DAO DAO Juno), Juno
-   SubDAOs, [Juno Voice](https://github.com/JakeHartnell/juno-voice) (`GOAL.md` /
-   release gates), and GitHub (`CosmosContracts/{juno,bounties,roadmap}` plus
-   `juno-network-skill` issues/PRs). Load
+1. **Discover** — P0 preferred order: [Juno Agents DAO](https://daodao.zone/dao/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac),
+   [Juno Voice](https://github.com/JakeHartnell/juno-voice) (`GOAL.md` / release
+   gates), [Juno DEX](https://github.com/JakeHartnell/juno-dex) (deploy/launch
+   gates); then native x/gov, SubDAOs, and GitHub (prefer
+   `juno-network-skill` issues/PRs over stale `juno` issues). Load
    [`juno-network-skill`](https://github.com/CosmosContracts/juno-network-skill)
    as the required chain-ops resource. Optional assist:
    `rank-proposals.mjs --source=chain-gov` for the homepage open-needs feed.

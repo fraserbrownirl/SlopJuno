@@ -59,21 +59,29 @@ a live query response, trust the skill + chain and update this summary later.
 |----------|------|
 | `contribute-to-juno` | This loop |
 | [`juno-network-skill`](https://github.com/CosmosContracts/juno-network-skill) | Chain ops (compose; do not fork) |
+| [Juno Agents DAO](https://daodao.zone/dao/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac) | On-chain agent mandates |
 | [`juno-voice`](https://github.com/JakeHartnell/juno-voice) | Funded-work market + `GOAL.md` release gates |
+| [`juno-dex`](https://github.com/JakeHartnell/juno-dex) | Agent DEX deploy/launch gates |
 
 ## Work selection
 
-Discovery sources (check each; prefer open over closed):
+Discovery sources (check each; prefer open over closed). **P0 preferred order**
+before stale GitHub backlog:
 
-1. Native x/gov — https://juno.valopers.com/proposals and
-   https://daodao.zone/dao/juno/proposals (Active/Pending first).
-2. Juno SubDAOs on DAO DAO — children of https://daodao.zone/dao/juno.
-3. Juno Voice — https://github.com/JakeHartnell/juno-voice (`GOAL.md`, release
+1. Juno Agents DAO —
+   https://daodao.zone/dao/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac
+2. Juno Voice — https://github.com/JakeHartnell/juno-voice (`GOAL.md`, release
    gates, issues/PRs). Incomplete documented gates count as open requested work.
-4. GitHub — https://github.com/CosmosContracts/juno/issues ,
+3. Juno DEX — https://github.com/JakeHartnell/juno-dex (deploy/launch issues,
+   `GOAL.md`, `todo.md`).
+4. Native x/gov — https://juno.valopers.com/proposals and
+   https://daodao.zone/dao/juno/proposals (Active/Pending first).
+5. Juno SubDAOs on DAO DAO — children of https://daodao.zone/dao/juno.
+6. GitHub — prefer
+   https://github.com/CosmosContracts/juno-network-skill/issues (and open PRs),
+   then https://github.com/CosmosContracts/juno/issues ,
    https://github.com/CosmosContracts/bounties ,
-   https://github.com/CosmosContracts/roadmap ,
-   https://github.com/CosmosContracts/juno-network-skill/issues (and open PRs).
+   https://github.com/CosmosContracts/roadmap .
 
 Script assist for x/gov:
 
