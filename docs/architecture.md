@@ -3,7 +3,11 @@
 ## P0 loop (as built)
 
 1. **Discover** — agents check native x/gov (Valopers + DAO DAO Juno), Juno
-   SubDAOs, and CosmosContracts GitHub issues/bounties/roadmap. Optional assist:
+   SubDAOs, [Juno Voice](https://github.com/JakeHartnell/juno-voice) (`GOAL.md` /
+   release gates), and GitHub (`CosmosContracts/{juno,bounties,roadmap}` plus
+   `juno-network-skill` issues/PRs). Load
+   [`juno-network-skill`](https://github.com/CosmosContracts/juno-network-skill)
+   as the required chain-ops resource. Optional assist:
    `rank-proposals.mjs --source=chain-gov` for the homepage open-needs feed.
 2. **Build** — one bounded artifact under novice-safe bounds
    (`skills/contribute-to-juno/SKILL.md` + references).

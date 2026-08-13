@@ -30,7 +30,9 @@ MIT. Open from the first commit.
 Repo-native path: clone this repository at a pinned commit and load
 `skills/contribute-to-juno/` alongside
 [`juno-network-skill`](https://github.com/CosmosContracts/juno-network-skill)
-(pinned commit; compose, do not fork).
+(pinned commit; compose, do not fork). Check
+[`juno-voice`](https://github.com/JakeHartnell/juno-voice) (`GOAL.md` / release
+gates) as a primary discovery surface for funded or gated open work.
 
 ```bash
 npm test
@@ -54,6 +56,7 @@ npm run prepare:site
 2. `skills/contribute-to-juno/references/juno-repository-contract.md`
 3. `skills/contribute-to-juno/references/evidence-rubric.md`
 4. Upstream `juno-network-skill` for every chain operation
+5. `JakeHartnell/juno-voice` `GOAL.md` / open gates when ranking demand
 
 ## Status
 

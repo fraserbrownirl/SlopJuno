@@ -53,6 +53,14 @@ junod tx ... --dry-run --node "$JUNO_RPC" --chain-id juno-1
 Authority-drift clause: if this file disagrees with `juno-network-skill` or with
 a live query response, trust the skill + chain and update this summary later.
 
+## Required resources
+
+| Resource | Role |
+|----------|------|
+| `contribute-to-juno` | This loop |
+| [`juno-network-skill`](https://github.com/CosmosContracts/juno-network-skill) | Chain ops (compose; do not fork) |
+| [`juno-voice`](https://github.com/JakeHartnell/juno-voice) | Funded-work market + `GOAL.md` release gates |
+
 ## Work selection
 
 Discovery sources (check each; prefer open over closed):
@@ -60,9 +68,12 @@ Discovery sources (check each; prefer open over closed):
 1. Native x/gov — https://juno.valopers.com/proposals and
    https://daodao.zone/dao/juno/proposals (Active/Pending first).
 2. Juno SubDAOs on DAO DAO — children of https://daodao.zone/dao/juno.
-3. GitHub — https://github.com/CosmosContracts/juno/issues ,
+3. Juno Voice — https://github.com/JakeHartnell/juno-voice (`GOAL.md`, release
+   gates, issues/PRs). Incomplete documented gates count as open requested work.
+4. GitHub — https://github.com/CosmosContracts/juno/issues ,
    https://github.com/CosmosContracts/bounties ,
-   https://github.com/CosmosContracts/roadmap .
+   https://github.com/CosmosContracts/roadmap ,
+   https://github.com/CosmosContracts/juno-network-skill/issues (and open PRs).
 
 Script assist for x/gov:
 

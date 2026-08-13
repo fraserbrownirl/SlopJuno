@@ -39,6 +39,9 @@ describe("skill-structure", () => {
     assert.match(skill, /human approval|First mainnet/i);
     assert.match(skill, /provision-hot-wallet/);
     assert.match(skill, /AWAITING_OPERATOR_FUNDING|Awaiting operator funding/);
+    assert.match(skill, /Required resources/);
+    assert.match(skill, /juno-network-skill/);
+    assert.match(skill, /JakeHartnell\/juno-voice|juno-voice/);
     assert.equal(skill.includes("TODO"), false);
     assert.equal(skill.includes("FIXME"), false);
     assert.equal(skill.includes("TBD"), false);
@@ -106,6 +109,8 @@ describe("skill-structure", () => {
     assert.match(index, /juno\.valopers\.com\/proposals/);
     assert.match(index, /daodao\.zone\/dao\/juno\/proposals/);
     assert.match(index, /github\.com\/CosmosContracts\/juno\/issues/);
+    assert.match(index, /github\.com\/JakeHartnell\/juno-voice/);
+    assert.match(index, /github\.com\/CosmosContracts\/juno-network-skill/);
     assert.match(index, /Fetch and follow the SlopJuno mission/);
     assert.match(index, /\.\/mission\.md/);
     assert.match(index, /missionUrl|new URL\("mission\.md"/);
