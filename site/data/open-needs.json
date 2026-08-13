@@ -3,7 +3,7 @@
   "source": "chain-gov",
   "mode": "recent_mandates",
   "advisory": "Advisory heuristic only — not authority. Re-check live chain state before acting.",
-  "generatedAt": "2026-08-13T07:58:31.592Z",
+  "generatedAt": "2026-08-13T11:24:04.264Z",
   "incomplete": false,
   "insufficientHistory": false,
   "note": "No active/pending x/gov proposals on juno.valopers.com/proposals. Showing recent passed agent-relevant mandates — not open votes.",

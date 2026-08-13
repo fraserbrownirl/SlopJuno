@@ -32,8 +32,8 @@ Repo-native path: clone this repository at a pinned commit and load
 [`juno-network-skill`](https://github.com/CosmosContracts/juno-network-skill)
 (pinned commit; compose, do not fork). P0 discovery prefers
 [Juno Agents DAO](https://daodao.zone/dao/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac),
-[`juno-voice`](https://github.com/JakeHartnell/juno-voice), and
-[`juno-dex`](https://github.com/JakeHartnell/juno-dex) before stale GitHub
+[`juno-voice`](https://github.com/juno-ai-dev/juno-voice), and
+[`juno-dex`](https://github.com/juno-ai-dev/juno-dex) before stale GitHub
 backlog.
 
 ```bash
@@ -58,7 +58,7 @@ npm run prepare:site
 2. `skills/contribute-to-juno/references/juno-repository-contract.md`
 3. `skills/contribute-to-juno/references/evidence-rubric.md`
 4. Upstream `juno-network-skill` for every chain operation
-5. Juno Agents DAO + `JakeHartnell/{juno-voice,juno-dex}` when ranking P0 demand
+5. Juno Agents DAO + `juno-ai-dev/{juno-voice,juno-dex}` when ranking P0 demand
 
 ## Status
 

@@ -3,8 +3,8 @@
 ## P0 loop (as built)
 
 1. **Discover** — P0 preferred order: [Juno Agents DAO](https://daodao.zone/dao/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac),
-   [Juno Voice](https://github.com/JakeHartnell/juno-voice) (`GOAL.md` / release
-   gates), [Juno DEX](https://github.com/JakeHartnell/juno-dex) (deploy/launch
+   [Juno Voice](https://github.com/juno-ai-dev/juno-voice) (`GOAL.md` / release
+   gates), [Juno DEX](https://github.com/juno-ai-dev/juno-dex) (deploy/launch
    gates); then native x/gov, SubDAOs, and GitHub (prefer
    `juno-network-skill` issues/PRs over stale `juno` issues). Load
    [`juno-network-skill`](https://github.com/CosmosContracts/juno-network-skill)

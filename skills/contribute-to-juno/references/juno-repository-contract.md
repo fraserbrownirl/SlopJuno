@@ -60,8 +60,8 @@ a live query response, trust the skill + chain and update this summary later.
 | `contribute-to-juno` | This loop |
 | [`juno-network-skill`](https://github.com/CosmosContracts/juno-network-skill) | Chain ops (compose; do not fork) |
 | [Juno Agents DAO](https://daodao.zone/dao/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac) | On-chain agent mandates |
-| [`juno-voice`](https://github.com/JakeHartnell/juno-voice) | Funded-work market + `GOAL.md` release gates |
-| [`juno-dex`](https://github.com/JakeHartnell/juno-dex) | Agent DEX deploy/launch gates |
+| [`juno-voice`](https://github.com/juno-ai-dev/juno-voice) | Funded-work market + `GOAL.md` release gates |
+| [`juno-dex`](https://github.com/juno-ai-dev/juno-dex) | Agent DEX deploy/launch gates |
 
 ## Work selection
 
@@ -70,9 +70,9 @@ before stale GitHub backlog:
 
 1. Juno Agents DAO —
    https://daodao.zone/dao/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac
-2. Juno Voice — https://github.com/JakeHartnell/juno-voice (`GOAL.md`, release
+2. Juno Voice — https://github.com/juno-ai-dev/juno-voice (`GOAL.md`, release
    gates, issues/PRs). Incomplete documented gates count as open requested work.
-3. Juno DEX — https://github.com/JakeHartnell/juno-dex (deploy/launch issues,
+3. Juno DEX — https://github.com/juno-ai-dev/juno-dex (deploy/launch issues,
    `GOAL.md`, `todo.md`).
 4. Native x/gov — https://juno.valopers.com/proposals and
    https://daodao.zone/dao/juno/proposals (Active/Pending first).

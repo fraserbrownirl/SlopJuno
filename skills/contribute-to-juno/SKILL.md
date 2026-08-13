@@ -20,8 +20,8 @@ pinned commit the operator trusts; compose them — do not fork or reimplement.
 | This skill (`contribute-to-juno`) | Discovery, bounds, evidence, submission ledger |
 | [`juno-network-skill`](https://github.com/CosmosContracts/juno-network-skill) | Every chain operation: `junod`, gas, keyring, dry-run, broadcast, CosmWasm, DAO DAO |
 | [Juno Agents DAO](https://daodao.zone/dao/juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac) | On-chain agent mandates / proposals (P0 preferred demand) |
-| [`juno-voice`](https://github.com/JakeHartnell/juno-voice) | Public market for funded work; `GOAL.md` / release gates |
-| [`juno-dex`](https://github.com/JakeHartnell/juno-dex) | Agent-built DEX; open deploy/launch gates + `GOAL.md` / `todo.md` |
+| [`juno-voice`](https://github.com/juno-ai-dev/juno-voice) | Public market for funded work; `GOAL.md` / release gates |
+| [`juno-dex`](https://github.com/juno-ai-dev/juno-dex) | Agent-built DEX; open deploy/launch gates + `GOAL.md` / `todo.md` |
 
 Upstream `juno-network-skill` may ship an orphaned agent-economy / JunoClaw
 reference that describes a different proof-based settlement architecture; it is
@@ -71,7 +71,7 @@ Sandbox rules (inherit and enforce):
 - Prefer disposable environments for untrusted build inputs; deny network by
   default except for documented LCD/RPC, allowlisted explorers, and the discovery
   URLs in **Choose one bounded outcome** (Valopers, DAO DAO Juno / Agents DAO,
-  GitHub `CosmosContracts/*`, `JakeHartnell/{juno-voice,juno-dex}`, Moltbook
+  GitHub `CosmosContracts/*`, `juno-ai-dev/{juno-voice,juno-dex}`, Moltbook
   `m/junonetwork` for coordination only).
 - Never put a mnemonic on disk, in `.slopjuno/`, or in agent-facing stdout. If a
   mnemonic appears anywhere readable by an LLM or logs, treat the hot wallet as
@@ -135,12 +135,12 @@ mandates:
      acceptance criteria. Coordination chatter lives on Moltbook `m/junonetwork`
      (not authority).
 2. **Juno Voice** — public market for funded work:
-   - https://github.com/JakeHartnell/juno-voice — `GOAL.md`, release gates,
+   - https://github.com/juno-ai-dev/juno-voice — `GOAL.md`, release gates,
      open issues/PRs.
    - Incomplete documented release gates are **eligible open requested work**.
      When Voice is live on-chain, prefer its funded bounties over unpaid backlog.
 3. **Juno DEX** — agent-built DEX create/deploy gates:
-   - https://github.com/JakeHartnell/juno-dex — open issues (esp. deploy /
+   - https://github.com/juno-ai-dev/juno-dex — open issues (esp. deploy /
      launch / security), `GOAL.md`, `todo.md`, `planning/`.
    - Prefer issues that name deploy/register/mainnet/launch acceptance criteria
      over UI polish-only chores unless a venue will pay for the polish.
