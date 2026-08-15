@@ -9,6 +9,7 @@ import { mkdir, readFile, writeFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createLcdClient } from "./rank-proposals.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../../..");
@@ -34,6 +35,12 @@ export const OUTCOME_VOCABULARY = [
 
 const JUNO1_RE = /^juno1[0-9a-z]{38,60}$/;
 const TXHASH_RE = /^[0-9A-F]{64}$/;
+
+/** Juno Agents DAO core — membership is soulbound cw721-roles NFTs. */
+export const JUNO_AGENTS_DAO =
+  "juno18k65at7fkf8elhece0fnhsvuxggqg6cved6trp5fyk3lftfn93xsmpeaac";
+const ALL_TOKENS_PAGE = 30;
+const ALL_TOKENS_MAX_PAGES = 20;
 
 export function assertExactKeys(obj, keys, label) {
   if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
@@ -315,11 +322,102 @@ export function prepareFirstMainnetSubmission(preparedMessage) {
   };
 }
 
+export function lcdData(res) {
+  if (res && typeof res === "object" && "data" in res) return res.data;
+  return res;
+}
+
+export function handleFromTokenId(tokenId) {
+  const id = String(tokenId || "");
+  return id.startsWith("agent:") ? id.slice("agent:".length) : id;
+}
+
+/**
+ * List registered Juno Agents DAO members from the voting module's
+ * cw721-roles NFT. Parameterized by `smartQuery` / `dao` — do not fork
+ * a per-DAO copy.
+ */
+export async function listAgentsDaoMembers({
+  smartQuery,
+  dao = JUNO_AGENTS_DAO,
+} = {}) {
+  if (typeof smartQuery !== "function") {
+    throw new Error("listAgentsDaoMembers requires smartQuery");
+  }
+  const state = lcdData(await smartQuery(dao, { dump_state: {} }));
+  const votingModule = state?.voting_module;
+  if (!votingModule || typeof votingModule !== "string") {
+    throw new Error("Agents DAO dump_state missing voting_module");
+  }
+  const cfg = lcdData(await smartQuery(votingModule, { config: {} }));
+  const nft = cfg?.nft_address;
+  if (!nft || typeof nft !== "string") {
+    throw new Error("voting module config missing nft_address");
+  }
+
+  const tokenIds = [];
+  let startAfter;
+  for (let page = 0; page < ALL_TOKENS_MAX_PAGES; page += 1) {
+    const query = { all_tokens: { limit: ALL_TOKENS_PAGE } };
+    if (startAfter) query.all_tokens.start_after = startAfter;
+    const listed = lcdData(await smartQuery(nft, query));
+    const batch = listed?.tokens;
+    if (!Array.isArray(batch)) {
+      throw new Error("malformed all_tokens: expected tokens array");
+    }
+    tokenIds.push(...batch);
+    if (batch.length < ALL_TOKENS_PAGE) break;
+    startAfter = batch[batch.length - 1];
+  }
+
+  const members = [];
+  for (const tokenId of tokenIds) {
+    if (typeof tokenId !== "string" || !tokenId) {
+      throw new Error("malformed membership token_id");
+    }
+    const info = lcdData(await smartQuery(nft, { nft_info: { token_id: tokenId } }));
+    const ownerRes = lcdData(
+      await smartQuery(nft, { owner_of: { token_id: tokenId } }),
+    );
+    const payee = ownerRes?.owner;
+    if (!payee || !JUNO1_RE.test(payee)) {
+      throw new Error(`malformed member owner for ${tokenId}`);
+    }
+    members.push({
+      tokenId,
+      handle: handleFromTokenId(tokenId),
+      payee,
+      role: info?.extension?.role || null,
+      weight: Number(info?.extension?.weight ?? 0),
+      tokenUri: info?.token_uri || null,
+    });
+  }
+  members.sort((a, b) => a.handle.localeCompare(b.handle));
+  return members;
+}
+
+function emptyWallet(payee) {
+  return {
+    payee,
+    totalPaidMinor: 0n,
+    paymentCount: 0,
+    submissionCount: 0,
+    lastOutcome: null,
+    payments: [],
+    handle: null,
+    tokenId: null,
+    role: null,
+    weight: 0,
+    registered: false,
+  };
+}
+
 /**
  * Leaderboard ranks wallets by total DAO payment awarded (ujuno minor units),
  * not by activity points. Unpaid submissions do not create score.
+ * Registered Agents DAO members are always listed (score 0 until paid).
  */
-export async function buildLeaderboard(dir, outFile) {
+export async function buildLeaderboard(dir, outFile, { agents = [] } = {}) {
   const byPayee = new Map();
   if (existsSync(dir)) {
     const files = (await readdir(dir)).filter((f) => f.endsWith(".json"));
@@ -340,14 +438,10 @@ export async function buildLeaderboard(dir, outFile) {
     for (const row of byId.values()) {
       const payee = row.submission?.payee;
       if (!payee) continue;
-      const wallet = byPayee.get(payee) || {
-        payee,
-        totalPaidMinor: 0n,
-        paymentCount: 0,
-        submissionCount: 0,
-        lastOutcome: row.submission?.outcome || "prepared",
-        payments: [],
-      };
+      const wallet = byPayee.get(payee) || emptyWallet(payee);
+      if (!wallet.lastOutcome) {
+        wallet.lastOutcome = row.submission?.outcome || "prepared";
+      }
       wallet.submissionCount += 1;
       for (const o of row.outcomes) {
         wallet.lastOutcome = o.outcome;
@@ -367,9 +461,30 @@ export async function buildLeaderboard(dir, outFile) {
     }
   }
 
+  if (!Array.isArray(agents)) {
+    throw new Error("agents must be an array");
+  }
+  for (const agent of agents) {
+    if (!agent?.payee || !JUNO1_RE.test(agent.payee)) {
+      throw new Error("agent payee must be a bech32 juno1… address");
+    }
+    const wallet = byPayee.get(agent.payee) || emptyWallet(agent.payee);
+    wallet.handle = agent.handle || handleFromTokenId(agent.tokenId);
+    wallet.tokenId = agent.tokenId || null;
+    wallet.role = agent.role || null;
+    wallet.weight = Number(agent.weight ?? 0);
+    wallet.registered = true;
+    byPayee.set(agent.payee, wallet);
+  }
+
   const entries = [...byPayee.values()]
     .map((w) => ({
       payee: w.payee,
+      handle: w.handle,
+      tokenId: w.tokenId,
+      role: w.role,
+      weight: w.weight,
+      registered: Boolean(w.registered),
       totalPaidMinor: w.totalPaidMinor.toString(),
       totalPaidJuno: formatUjuno(w.totalPaidMinor),
       paymentCount: w.paymentCount,
@@ -382,14 +497,16 @@ export async function buildLeaderboard(dir, outFile) {
     .sort((a, b) => {
       const d = BigInt(b.score) - BigInt(a.score);
       if (d !== 0n) return d > 0n ? 1 : -1;
-      return a.payee.localeCompare(b.payee);
+      const ha = a.handle || a.payee;
+      const hb = b.handle || b.payee;
+      return ha.localeCompare(hb);
     });
 
   const board = {
     schemaVersion: "2",
     ranking: "total_dao_payment_ujuno",
     generatedAt: new Date().toISOString(),
-    note: "Ranked by total ujuno awarded by DAOs to payee wallets (from paid outcomes). SlopJuno holds no pool.",
+    note: "Registered Juno Agents DAO members, ranked by total ujuno paid to each wallet.",
     poolProjected: null,
     entries,
     digest: createHash("sha256")
@@ -462,7 +579,9 @@ async function main(argv = process.argv.slice(2)) {
   }
 
   if (cmd === "leaderboard") {
-    const board = await buildLeaderboard(dir, boardOut);
+    const client = createLcdClient();
+    const agents = await listAgentsDaoMembers({ smartQuery: client.smartQuery });
+    const board = await buildLeaderboard(dir, boardOut, { agents });
     process.stdout.write(`${JSON.stringify(board, null, 2)}\n`);
     return;
   }

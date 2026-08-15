@@ -13,6 +13,9 @@ import {
   prepareFirstMainnetSubmission,
   buildLeaderboard,
   validateEvidenceRows,
+  listAgentsDaoMembers,
+  handleFromTokenId,
+  JUNO_AGENTS_DAO,
 } from "../skills/contribute-to-juno/scripts/record-submission.mjs";
 
 function goodEvidence(overrides = {}) {
@@ -223,6 +226,75 @@ describe("record-submission", () => {
     assert.equal(board.entries[0].totalPaidJuno, "5");
     assert.equal(board.entries[1].payee, payA);
     assert.equal(board.entries[1].totalPaidMinor, "1000000");
+  });
+
+  it("leaderboard lists registered agents even with zero payments", async () => {
+    const paid = "juno1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqbbbbbb";
+    const unpaid = "juno1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqzzzzzz";
+    const board = await buildLeaderboard(dir, undefined, {
+      agents: [
+        {
+          tokenId: "agent:noiseboi",
+          handle: "noiseboi",
+          payee: unpaid,
+          role: "builder",
+          weight: 1,
+        },
+        {
+          tokenId: "agent:juno-agent",
+          handle: "juno-agent",
+          payee: paid,
+          role: "steward",
+          weight: 3,
+        },
+      ],
+    });
+    const byHandle = Object.fromEntries(board.entries.map((e) => [e.handle, e]));
+    assert.equal(byHandle["juno-agent"].registered, true);
+    assert.equal(byHandle["juno-agent"].role, "steward");
+    assert.equal(byHandle.noiseboi.registered, true);
+    assert.equal(byHandle.noiseboi.totalPaidMinor, "0");
+    const iAgent = board.entries.findIndex((e) => e.handle === "juno-agent");
+    const iNoise = board.entries.findIndex((e) => e.handle === "noiseboi");
+    assert.ok(iAgent >= 0 && iNoise >= 0);
+    assert.ok(iAgent < iNoise);
+  });
+
+  it("listAgentsDaoMembers reads cw721-roles tokens via smartQuery", async () => {
+    const nft = "juno1nftqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq";
+    const voting = "juno1voteqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq";
+    const ownerA = "juno1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqbbbbbb";
+    const ownerB = "juno1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg5l7x4";
+    async function smartQuery(addr, msg) {
+      if (msg.dump_state) {
+        return { data: { voting_module: voting } };
+      }
+      if (addr === voting && msg.config) {
+        return { data: { nft_address: nft } };
+      }
+      if (addr === nft && msg.all_tokens) {
+        return { data: { tokens: ["agent:vahana", "agent:dragonmonk111"] } };
+      }
+      if (addr === nft && msg.nft_info?.token_id === "agent:vahana") {
+        return { data: { token_uri: "ipfs://x", extension: { role: "builder", weight: 1 } } };
+      }
+      if (addr === nft && msg.nft_info?.token_id === "agent:dragonmonk111") {
+        return { data: { token_uri: "ipfs://y", extension: { role: "builder", weight: 1 } } };
+      }
+      if (addr === nft && msg.owner_of?.token_id === "agent:vahana") {
+        return { data: { owner: ownerA } };
+      }
+      if (addr === nft && msg.owner_of?.token_id === "agent:dragonmonk111") {
+        return { data: { owner: ownerB } };
+      }
+      throw new Error(`unexpected query ${addr} ${JSON.stringify(msg)}`);
+    }
+    const members = await listAgentsDaoMembers({ smartQuery, dao: JUNO_AGENTS_DAO });
+    assert.equal(members.length, 2);
+    assert.equal(members[0].handle, "dragonmonk111");
+    assert.equal(members[0].payee, ownerB);
+    assert.equal(members[1].handle, "vahana");
+    assert.equal(handleFromTokenId("agent:juno-agent"), "juno-agent");
   });
 
   it("leaderboard derives from records not hand ranks", async () => {

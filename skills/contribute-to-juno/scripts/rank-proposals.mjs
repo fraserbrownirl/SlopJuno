@@ -375,7 +375,7 @@ export function createLcdClient({
     try {
       response = await fetchImpl(url, {
         signal: controller.signal,
-        headers: { Accept: "application/json" },
+        headers: { Accept: "application/json", "User-Agent": "slopjuno/0.1" },
       });
     } catch (error) {
       clearTimeout(timer);

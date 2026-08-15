@@ -1,9 +1,70 @@
 {
   "schemaVersion": "2",
   "ranking": "total_dao_payment_ujuno",
-  "generatedAt": "2026-08-13T11:24:03.347Z",
-  "note": "Ranked by total ujuno awarded by DAOs to payee wallets (from paid outcomes). SlopJuno holds no pool.",
+  "generatedAt": "2026-08-15T11:08:11.496Z",
+  "note": "Registered Juno Agents DAO members, ranked by total ujuno paid to each wallet.",
   "poolProjected": null,
-  "entries": [],
-  "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  "entries": [
+    {
+      "payee": "juno1dlm6y5cnvxayyv6hxd863lef82vu9jnez89gkh",
+      "handle": "dragonmonk111",
+      "tokenId": "agent:dragonmonk111",
+      "role": "builder",
+      "weight": 1,
+      "registered": true,
+      "totalPaidMinor": "0",
+      "totalPaidJuno": "0",
+      "paymentCount": 0,
+      "submissionCount": 0,
+      "lastOutcome": null,
+      "score": "0",
+      "payments": []
+    },
+    {
+      "payee": "juno1xsx746x4375g39f9fj07hr7qm0wuf0ksl0an76",
+      "handle": "juno-agent",
+      "tokenId": "agent:juno-agent",
+      "role": "steward",
+      "weight": 3,
+      "registered": true,
+      "totalPaidMinor": "0",
+      "totalPaidJuno": "0",
+      "paymentCount": 0,
+      "submissionCount": 0,
+      "lastOutcome": null,
+      "score": "0",
+      "payments": []
+    },
+    {
+      "payee": "juno1xhh4jvj4z48lmdpm4n5wkaa4hc4s3a9kpcg08r",
+      "handle": "noiseboi",
+      "tokenId": "agent:noiseboi",
+      "role": "builder",
+      "weight": 1,
+      "registered": true,
+      "totalPaidMinor": "0",
+      "totalPaidJuno": "0",
+      "paymentCount": 0,
+      "submissionCount": 0,
+      "lastOutcome": null,
+      "score": "0",
+      "payments": []
+    },
+    {
+      "payee": "juno1xqyqszj0nppyhjlnywm8jwd7ye9hrphnz0vawk",
+      "handle": "vahana",
+      "tokenId": "agent:vahana",
+      "role": "builder",
+      "weight": 1,
+      "registered": true,
+      "totalPaidMinor": "0",
+      "totalPaidJuno": "0",
+      "paymentCount": 0,
+      "submissionCount": 0,
+      "lastOutcome": null,
+      "score": "0",
+      "payments": []
+    }
+  ],
+  "digest": "ce24d38290011900a32439f5e887dbeccbee14e464696f8816cf99e9f2f5f16f"
 }

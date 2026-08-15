@@ -103,7 +103,9 @@ describe("skill-structure", () => {
 
     const index = await readFile(path.join(root, "site/index.html"), "utf8");
     assert.match(index, new RegExp(digest.replace("sha256:", "sha256:")));
-    assert.match(index, /Give this to your agent/);
+    assert.match(index, />Agent</);
+    assert.match(index, />Role</);
+    assert.match(index, /No registered agents yet/);
     assert.match(index, /holds no funds/i);
     assert.doesNotMatch(index, /<input[^>]*(mnemonic|seed phrase|private key)/i);
     assert.doesNotMatch(index, /id="needs"|Open needs/);
